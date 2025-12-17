@@ -1,0 +1,284 @@
+:root {
+    --primary-color: #7B00FF; 
+    --primary-glow: #9d46ff;
+    --bg-color: #0a0a0a;     
+    --card-bg: #181818;
+    --text-color: #ffffff;
+    --text-dim: #a0a0a0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: linear-gradient(180deg, rgba(98, 0, 234, 0.9) 0%, rgba(50, 0, 122, 0.8) 100%);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.logo-icon-moon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: -5px 0 0 0 white; 
+    margin-left: 8px;
+    transform: rotate(-15deg);
+}
+
+.search-container {
+    flex-grow: 1;
+    max-width: 500px;
+}
+
+#search-form {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 30px;
+    padding: 8px 20px;
+    transition: all 0.3s ease;
+}
+
+#search-form:focus-within {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 15px rgba(123, 0, 255, 0.4);
+    border-color: rgba(255,255,255,0.3);
+}
+
+#search-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+}
+#search-input::placeholder { color: rgba(255,255,255,0.6); }
+
+.search-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+main {
+    flex: 1;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: white;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section-title::before {
+    content: ''; display: block; width: 6px; height: 24px;
+    background: var(--primary-color); border-radius: 4px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+    height: 280px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(123, 0, 255, 0.3);
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s;
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+    padding: 20px;
+    padding-top: 60px;
+}
+
+.card-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; text-shadow: 0 2px 4px black; }
+.card-artist { font-size: 0.9rem; color: #ccc; }
+
+.results-list { display: flex; flex-direction: column; gap: 15px; }
+
+.result-item {
+    display: flex;
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 15px;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.result-item:hover {
+    background: #252525;
+    border-color: var(--primary-color);
+}
+
+.result-thumb {
+    width: 80px; height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.badge {
+    background: var(--primary-color);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: inline-block;
+}
+
+.lyrics-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.lyrics-header {
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.artist-avatar-large {
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary-color);
+    margin-bottom: 20px;
+    box-shadow: 0 0 30px rgba(123, 0, 255, 0.3);
+}
+
+.song-title { 
+    font-size: 2.8rem; 
+    font-weight: 700; 
+    background: linear-gradient(90deg, #fff, #b8b8b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 5px;
+}
+.song-artist { font-size: 1.4rem; color: var(--primary-glow); margin-bottom: 30px; font-weight: 300;}
+
+.lyrics-text {
+    font-family: 'Inter', sans-serif;
+    white-space: pre-wrap;
+    font-size: 1.15rem;
+    line-height: 2;
+    color: #e0e0e0;
+    background: rgba(255,255,255,0.03);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+footer {
+    background: black;
+    padding: 40px 0;
+    margin-top: auto;
+    border-top: 1px solid #222;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-content p {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: #666;
+    letter-spacing: 1px;
+}
+
+.logo-icon-moon.small { width: 20px; height: 20px; box-shadow: -4px 0 0 0 #666; }
+
+.loader {
+    width: 48px; height: 48px;
+    border: 5px solid #FFF;
+    border-bottom-color: var(--primary-color);
+    border-radius: 50%;
+    margin: 50px auto;
+    animation: rotation 1s linear infinite;
+}
+@keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; gap: 15px; }
+    .search-container { width: 100%; }
+    .song-title { font-size: 2rem; }
+    .lyrics-text { padding: 20px; font-size: 1rem; }
+}
